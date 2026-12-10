@@ -105,6 +105,17 @@ a:focus {
     outline: none;
 }
 
+.external-link {
+    color: #7A2F00;
+    font-weight: 700;
+    border-bottom: 1px solid currentColor;
+}
+
+.external-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
 img {
     width: 100%;
     height: auto;
@@ -1653,25 +1664,68 @@ body.offcanvason .andreaAndrés-nav-toggle {
 }
 
 
-/* ===== When & Where style ===== */
-.whenwhere .item {}
+/* ===== Stay recommendations ===== */
+.stay-recommendations {
+    padding: 24px;
+    background: #fff;
+}
 
-.whenwhere .item .whenwhere-img {
+.stay-recommendations h4 {
+    margin-bottom: 12px;
+}
+
+.stay-recommendations ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 0;
+}
+
+.stay-recommendations li + li {
+    margin-top: 8px;
+}
+
+.stay-recommendations li::marker {
+    color: #7A2F00;
+}
+
+/* ===== When & Where style ===== */
+.whenwhere .item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.whenwhere .item .whenwhere-img,
+.stay-img {
     position: relative;
     overflow: hidden;
 }
 
-.whenwhere .item .whenwhere-img:hover img {
+.whenwhere .item .whenwhere-img {
+    flex: none;
+    aspect-ratio: 16 / 9;
+}
+
+.whenwhere .item .whenwhere-img:hover img,
+.stay-img:hover img {
     -webkit-transform: scale(1.1);
     transform: scale(1.1);
 }
 
-.whenwhere .item .whenwhere-img img {
+.whenwhere .item .whenwhere-img img,
+.stay-img img {
+    display: block;
     -webkit-transition: all .5s;
     transition: all .5s;
 }
 
+.whenwhere .item .whenwhere-img img {
+    height: 100%;
+    object-fit: cover;
+}
+
 .whenwhere .item .content {
+    flex: 1;
     padding: 20px 20px 30px 20px;
     background: #fff;
 }

@@ -195,28 +195,6 @@
         }
     });
 
-    // When & Where owlCarousel
-    $('.whenwhere .owl-carousel').owlCarousel({
-        loop: true
-        , margin: 30
-        , mouseDrag: true
-        , autoplay: false
-        , dots: true
-        , responsiveClass: true
-        , responsive: {
-            0: {
-                items: 1
-                ,
-            }
-            , 600: {
-                items: 1
-            }
-            , 1000: {
-                items: 3
-            }
-        }
-    });
-
     // Gift Registry owlCarousel
     $('.gift .owl-carousel').owlCarousel({
         loop: true
