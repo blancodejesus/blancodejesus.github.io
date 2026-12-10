@@ -175,23 +175,21 @@
 
     // Friends owlCarousel
     $('.friends .owl-carousel').owlCarousel({
-        loop: true
-        , margin: 30
-        , mouseDrag: true
-        , autoplay: false
-        , dots: true
-        , responsiveClass: true
-        , responsive: {
-            0: {
-                items: 1
-                ,
-            }
-            , 600: {
-                items: 2
-            }
-            , 1000: {
-                items: 2
-            }
+        loop: false,
+        margin: 30,
+        mouseDrag: true,
+        autoplay: false,
+        dots: false,
+        nav: true,
+        navElement: 'button type="button"',
+        navText: [
+            '<span class="ti-angle-left" aria-hidden="true"></span><span class="visually-hidden">Previous wedding party panel</span>',
+            '<span class="ti-angle-right" aria-hidden="true"></span><span class="visually-hidden">Next wedding party panel</span>'
+        ],
+        responsiveClass: true,
+        responsive: {
+            0: { items: 1, slideBy: 1 },
+            600: { items: 2, slideBy: 2 }
         }
     });
 
