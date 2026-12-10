@@ -26,7 +26,7 @@
     var AUTH_KEY = "aa_auth_v1";
     var LOGIN_CODE = "arepa";
     var LOGIN_PAGE = "login.html";
-    var HOME_PAGE = "index.html";
+    var HOME_PAGE = "./";
 
     function currentFile() {
         var path = window.location.pathname;
@@ -60,6 +60,11 @@
             // Already logged in, don't let them stay on login
             window.location.replace(HOME_PAGE);
             return;
+        }
+
+        if (file === "index.html" && window.location.protocol !== "file:") {
+            window.history.replaceState(window.history.state, "",
+                HOME_PAGE + window.location.search + window.location.hash);
         }
     }());
 
