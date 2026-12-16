@@ -257,28 +257,17 @@
             }
         });
 
-    // Gallery 
-    $(window).on("load", function () {
-        var e = $(".gallery-filter")
-            , a = $("#gallery-filter");
-        e.isotope({
-            filter: "*"
-            , layoutMode: "masonry"
-            , animationOptions: {
-                duration: 750
-                , easing: "linear"
-            }
-        }), a.find("a").on("click", function () {
-            var o = $(this).attr("data-filter");
-            return a.find("a").removeClass("active"), $(this).addClass("active"), e.isotope({
-                filter: o
-                , animationOptions: {
-                    animationDuration: 750
-                    , easing: "linear"
-                    , queue: !1
-                }
-            }), !1
-        })
+    // Gallery filters
+    var galleryFilters = $("#gallery-filter a");
+    var galleryItems = $(".gallery-filter .gallery-item");
+    galleryFilters.on("click", function (event) {
+        event.preventDefault();
+        galleryFilters.removeClass("active");
+        $(this).addClass("active");
+        var filter = this.dataset.filter;
+        galleryItems.each(function () {
+            this.hidden = !this.matches(filter);
+        });
     });
 
     // Magnific Popup
