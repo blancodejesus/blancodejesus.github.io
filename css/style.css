@@ -48,7 +48,7 @@ body {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.75em;
-    color: #888;
+    color: #666;
 }
 
 /*** typography ***/
@@ -72,7 +72,7 @@ p {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.75em;
-    color: #888;
+    color: #666;
     margin: 0 0 20px;
 }
 
@@ -1299,13 +1299,19 @@ body.offcanvason .andreaAndrés-nav-toggle {
 }
 
 @media all and (max-width: 768px) {
+    #countdown ul {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     #countdown li {
-        font-size: 12px;
-        padding: 15px;
+        font-size: clamp(9px, 2.6vw, 12px);
+        padding: 10px 0;
+        letter-spacing: 0.5px;
     }
 
     #countdown li span {
-        font-size: 60px;
+        font-size: clamp(24px, 8vw, 48px);
     }
 }
 
@@ -1491,7 +1497,7 @@ body.offcanvason .andreaAndrés-nav-toggle {
     text-align: right;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1200px) {
 
     .friends .item,
     .friends .toright .info {

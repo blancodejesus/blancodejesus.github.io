@@ -69,7 +69,7 @@
     }());
 
     // Preloader
-    $(window).on('load', function () {
+    $(function () {
         $('.preloader').fadeOut('slow');
     });
 
@@ -326,25 +326,31 @@
 
 // Countdown wedding
 (function () {
+    const countdown = document.getElementById("countdown");
+    if (!countdown) {
+        return;
+    }
+
     const second = 1000,
         minute = second * 60,
         hour = minute * 60,
         day = hour * 24;
-    let weddingDate = "Apr 17, 2027 00:00:00",
-        countDown = new Date(weddingDate).getTime();
-    let x = setInterval(function () {
-        let now = new Date().getTime(),
-            distance = countDown - now;
-        document.getElementById("days").innerText = Math.floor(distance / (day));
-        document.getElementById("hours").innerText = Math.floor((distance % (day)) / (hour));
-        document.getElementById("minutes").innerText = Math.floor((distance % (hour)) / (minute));
-        document.getElementById("seconds").innerText = Math.floor((distance % (minute)) / second);
-        // What to do when the date passes
-        if (distance < 0) {
-            document.getElementById("headline").innerText = "It's wedding time!";
-            document.getElementById("countdown").style.display = "none";
-            document.getElementById("content").style.display = "block";
-            clearInterval(x);
+    const ceremony = document.querySelector("#whenwhere time");
+    const weddingTime = Date.parse(ceremony.dateTime);
+    const timer = setInterval(updateCountdown, second);
+    updateCountdown();
+
+    function updateCountdown() {
+        const remaining = weddingTime - Date.now();
+        if (remaining <= 0) {
+            countdown.hidden = true;
+            clearInterval(timer);
+            return;
         }
-    }, 1000);
+
+        document.getElementById("days").textContent = Math.floor(remaining / day);
+        document.getElementById("hours").textContent = Math.floor((remaining % day) / hour);
+        document.getElementById("minutes").textContent = Math.floor((remaining % hour) / minute);
+        document.getElementById("seconds").textContent = Math.floor((remaining % minute) / second);
+    }
 }());
